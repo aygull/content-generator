@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 97%;
+    --foreground: 30 8% 15%;
+
+    --card: 38 18% 94%;
+    --card-foreground: 30 8% 15%;
+
+    --popover: 40 20% 97%;
+    --popover-foreground: 30 8% 15%;
+
+    --primary: 30 10% 25%;
+    --primary-foreground: 40 20% 97%;
+
+    --secondary: 36 12% 91%;
+    --secondary-foreground: 30 8% 35%;
+
+    --muted: 36 10% 92%;
+    --muted-foreground: 30 5% 48%;
+
+    --accent: 345 16% 38%;
+    --accent-foreground: 40 20% 97%;
+
+    --destructive: 0 40% 42%;
+    --destructive-foreground: 40 20% 97%;
+
+    --border: 34 10% 88%;
+    --input: 34 10% 88%;
+    --ring: 30 10% 25%;
+
+    --radius: 0.375rem;
+
+    /* Salon palette */
+    --burgundy: 345 20% 34%;
+    --copper: 22 28% 46%;
+    --olive: 90 10% 42%;
+    --dusty-blue: 210 16% 54%;
+    --pale-gold: 42 32% 60%;
+    --plum: 290 10% 42%;
+
+    /* Surfaces */
+    --surface-warm: 38 18% 95%;
+    --surface-stone: 36 10% 90%;
+    --surface-parchment: 40 22% 97%;
+    --surface-canvas: 38 16% 93%;
+
+    --success: 140 16% 40%;
+    --warning: 38 28% 48%;
+    --info: 210 16% 48%;
+
+    --sidebar-background: 38 18% 95%;
+    --sidebar-foreground: 30 5% 48%;
+    --sidebar-primary: 30 10% 25%;
+    --sidebar-primary-foreground: 40 20% 97%;
+    --sidebar-accent: 36 12% 91%;
+    --sidebar-accent-foreground: 30 8% 35%;
+    --sidebar-border: 34 10% 88%;
+    --sidebar-ring: 30 10% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: hsl(22 28% 46% / 0.15);
+    color: hsl(30 8% 10%);
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+  }
+
+  .text-display-italic {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .text-label {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .text-body-refined {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    line-height: 1.75;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply relative px-10 py-4 text-[11px] font-medium tracking-widest uppercase transition-all duration-700;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: hsl(30 10% 20%);
+    box-shadow: 0 8px 32px hsl(var(--primary) / 0.15);
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3.5 text-[11px] font-medium tracking-wider uppercase transition-all duration-500;
+    color: hsl(var(--muted-foreground));
+    border: 1px solid hsl(var(--border));
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  .btn-secondary:hover {
+    color: hsl(var(--foreground));
+    border-color: hsl(30 8% 72%);
+  }
+
+  .btn-ghost {
+    @apply px-5 py-2.5 text-[10px] font-medium tracking-wider uppercase transition-all duration-500;
+    color: hsl(var(--muted-foreground) / 0.6);
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  .btn-ghost:hover {
+    color: hsl(var(--foreground));
+  }
+
+  /* Surfaces */
+  .surface-warm {
+    background: hsl(var(--surface-warm));
+  }
+  .surface-stone {
+    background: hsl(var(--surface-stone));
+  }
+  .surface-parchment {
+    background: hsl(var(--surface-parchment));
+  }
+  .surface-canvas {
+    background: hsl(var(--surface-canvas));
+  }
+
+  /* Stage glow */
+  .stage-glow {
+    box-shadow: 0 0 120px 40px hsl(var(--copper) / 0.04),
+                0 0 60px 20px hsl(var(--pale-gold) / 0.03);
+  }
+}
+
+@keyframes slow-breathe {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes stage-pulse {
+  0%, 100% { opacity: 0.02; transform: scale(1); }
+  50% { opacity: 0.06; transform: scale(1.02); }
+}
